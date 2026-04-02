@@ -1,0 +1,16 @@
+{
+    "items": [
+        {
+            "title": "Workflow",
+            "definition": "Is a configurable automated process that will run one or more jobs. Defined by a YAML file, will run when triggered by an event in your repository, or they can be triggered manually, or at a defined schedule."
+        },
+        {
+            "title": "Job",
+            "definition": "Is a single automated task that will run in a runner environment. Jobs are defined within workflows and can be configured to run sequentially or in parallel."
+        },
+        {
+            "title": "Step",
+            "definition": "Is a single automated task that will run in a runner environment. Steps are defined within jobs and will run sequentially."
+        }
+    ]
+}
