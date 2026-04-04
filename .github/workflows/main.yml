@@ -1,0 +1,11 @@
+name: Greeting
+on: workflow_dispatch
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print something
+        run: echo "Hello world"
+      - name: print bye
+        run: echo "Goodbye"
+    
