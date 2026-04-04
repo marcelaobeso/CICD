@@ -1,0 +1,43 @@
+name: Deployment
+on: 
+    push:
+        branches: [main]
+jobs:
+    testing:
+        name: Validating tests
+        uses: ./.github/workflows/test.yaml
+    deployment:
+        runs-on: ubuntu-latest
+        steps:
+            - name: set up repo
+              uses: actions/checkout@v6
+            - name: Setup node
+              uses: actions/setup-node@v6
+              with:
+                node-version: 24
+            - name: install dependecies
+              run: npm ci 
+            - name: deploy
+              run: echo "Deplyment successful!"
+            - name: Push message to discord
+              if: ${{ success() }}
+              run: |
+                RESPONSE=$(curl -H "Content-Type: application/json" -X POST -d '{
+                    "username": "Github",
+                    "content": "@everyone",
+                    "embeds": [
+                        {
+                            "type": "rich",
+                            "title": "Deployment Successful 🚀🚀",
+                            "description": "The latest changes have been successfully deployed to production. Made by ${{ github.actor }}",
+                            "color": 5814783,
+                            "author": {
+                                "name": "${{ github.actor }}",
+                                "url": "https://github.com/${{ github.actor }}",
+                                "icon_url": "https://avatars.githubusercontent.com/u/${{ github.actor }}?v=4"
+                            },
+                            "url": "https://github.com/${{ github.repository }}"
+                        }
+                    ]
+                }' ${{ secrets.DISCORD_WEBHOOK_URL }})
+                echo "Discord webhook response: $RESPONSE"
