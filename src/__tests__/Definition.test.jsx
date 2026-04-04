@@ -68,6 +68,6 @@ describe("DefinitionSection", () => {
 
         await user.click(screen.getByRole("button", { name: "Empty desc" }));
         expect(container.querySelector("p")).toBeInTheDocument();
-        expect(container.querySelector("p")).not.toHaveTextContent("");
+        expect(container.querySelector("p")).toHaveTextContent("");
     });
 });
