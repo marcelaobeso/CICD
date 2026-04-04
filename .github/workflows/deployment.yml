@@ -7,6 +7,8 @@ jobs:
         name: Validating tests
         uses: ./.github/workflows/test.yaml
     deployment:
+        environment: Production
+        needs: testing
         runs-on: ubuntu-latest
         steps:
             - name: set up repo
@@ -39,5 +41,5 @@ jobs:
                             "url": "https://github.com/${{ github.repository }}"
                         }
                     ]
-                }' ${{ secrets.DISCORD_WEBHOOK_URL }})
+                }' ${{ secrets.DISCORD_WEBHOOK }})
                 echo "Discord webhook response: $RESPONSE"
